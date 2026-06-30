@@ -1,10 +1,9 @@
-import read from "./reader"
-import json from "./parser"
+import GameSavingLoader from "./GameSavingLoader";
 
-export default class GameSavingLoader {
-  static load() {
-    return read()
-    .then(data => json(data))
-    .then(stringData => JSON.parse(stringData))
-  }
-}
+GameSavingLoader.load()
+    .then(saving => {
+        console.log('Успешно', saving)
+    })
+    .catch(error => {
+        console.log('Ошибка', error)
+    })
